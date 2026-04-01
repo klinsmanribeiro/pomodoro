@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="green-theme-set">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Um cronômetro Pomodoro com tema das Indústrias Lumon.">
+    <meta property="og:title" content="Processo de intervalo Pomodoro">
+    <meta property="og:description" content="Um fluxo de trabalho Pomodoro estruturado para aumentar a produtividade.">
+    <meta property="og:image" content="./assets/preview-image.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Michroma&display=swap" rel="stylesheet">
+    
+    <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+    <link href="./styles.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <title>Pomodoro</title>
+</head>
+<body>
+    <header>
+        <div class="header-name">
+            <h1>Processo de<br>Intervalo Pomodoro</h1>
+        </div>
+        <div class="nav-container" role="navigation" aria-label="Navegação Principal">
+            <ul>
+                <li><a href="#settings-content" id="settings">Configurações</a></li>
+            </ul>
+            <img id="logo" src="./assets/logo.svg" alt="Logo das Indústrias Lumon">
+        </div>
+    </header>
+
+    <div class="timer-setup">
+        <div class="timer-instruction">Selecione uma atividade e pressione 'Iniciar':</div>
+        <div class="timer-selector">
+            <ul>
+                <li id="pomodoro" tabindex="0">Pomodoro</li>
+                <li id="short-break" tabindex="0">Pausa Curta</li>
+                <li id="long-break" tabindex="0">Pausa Longa</li>
+            </ul>
+        </div>
+        <div class="timer" aria-live="polite">
+            <div class="minutes"></div>:<div class="seconds"></div>
+        </div>
+        <div id="timer-controls">
+            <button class="button-style" id="start-button">Iniciar</button>
+            <button class="button-style" id="pause-button">Pausar</button>
+        </div>
+        <div id="progress-bar">
+            <div id="progress-percentage"></div>
+            <div id="progress-indicator"></div>
+        </div>
+    </div>
+
+    <div id="quote-generator">
+        <p id="quote"></p>
+        <p id="quote-author"></p>
+    </div>
+
+    <div id="settings-content" aria-hidden="true">
+
+        <div id="timer-settings">
+
+            <div class="settings-instruction" id="timer-settings-instruction">Ajustar duração do timer:</div>
+            <div id="close-button" tabindex="0" role="button" aria-label="Fechar configurações">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+
+            <label id="pomodoro-settings" for="pomodoro-duration">Pomodoro</label>
+            <label id="short-break-settings" for="short-break-duration">Pausa Curta</label>
+            <label id="long-break-settings" for="long-break-duration">Pausa Longa</label>
+
+            <input type="number" class="duration-settings" id="pomodoroInput" name="pomodoro-duration" value="25" min="1" max="60" maxlength="2" pattern="\d*" inputmode="numeric" aria-label="Duração do Pomodoro em minutos">
+            <input type="number" class="duration-settings" id="shortBreakInput" name="short-break-duration" value="5" min="1" max="30" maxlength="2" pattern="\d*" inputmode="numeric" aria-label="Duração da pausa curta em minutos">
+            <input type="number" class="duration-settings" id="longBreakInput" name="long-break-duration" value="15" min="1" max="60" maxlength="2" pattern="\d*" inputmode="numeric" aria-label="Duração da pausa longa em minutos">
+
+        </div>
+
+        <div id="theme-settings">
+            <div class="settings-instruction" id="theme-settings-instruction">Selecione um tema:</div>
+            <ul>
+                <li><div id="green-light-theme" tabindex="0" role="button" aria-label="Tema Verde"></div></li>
+                <li><div id="blue-light-theme" tabindex="0" role="button" aria-label="Tema Azul"></div></li>
+                <li><div id="green-dark-theme" tabindex="0" role="button" aria-label="Tema Verde Escuro"></div></li>
+                <li><div id="blue-dark-theme" tabindex="0" role="button" aria-label="Tema Azul Escuro"></div></li>
+            </ul>
+        </div>
+
+        <button class="button-style" id="save-button" aria-label="Salvar configurações">
+            <span>Salvar</span>
+        </button>
+        
+    </div>
+
+    <div id="signature">Feito por Klinsman Aguiar <a href="">@klinsribeiro</a>.</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
